@@ -3,7 +3,7 @@ import fs from "fs";
 import { generateUUID } from "../../utils/generateUUID";
 import { readJSONFile } from "../../utils/read-file";
 
-const ICONS_PER_DESKTOP_INSTANCE = 612;
+export const ICONS_PER_DESKTOP_INSTANCE = 612;
 
 defineEndpoint({
   path: "/init-desktop-config",

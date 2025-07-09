@@ -1,3 +1,4 @@
+import { ICONS_PER_DESKTOP_INSTANCE } from "../GET/init-desktop-config";
 import { defineEndpoint } from "../../config/endpoints";
 import fs from "fs";
 
@@ -7,8 +8,8 @@ defineEndpoint({
   callback: async (req, res) => {
     try {
       const desktopConfig = {
-        desktopInstancesAmount: 0,
-        desktopInstances: [req.body],
+        desktopInstancesAmount: req.body.length / ICONS_PER_DESKTOP_INSTANCE,
+        desktopIcons: req.body,
       };
 
       await fs.writeFile(
