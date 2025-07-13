@@ -1,3 +1,8 @@
+import {
+  setCellSizeMultiplier,
+  setDesktopInstancesAmount,
+} from "../../config/runtime-vars";
+
 import { defineEndpoint } from "../../config/endpoints";
 import fs from "fs";
 import { readJSONFile } from "../../utils/read-file";
@@ -11,6 +16,11 @@ defineEndpoint({
         "./DASHBOARD_CONFIG/dashboard-config.json"
       );
 
+      if (!desktopData.length === 0) throw "No configuration present";
+
+      setDesktopInstancesAmount(desktopData.desktopInstancesAmount);
+      setCellSizeMultiplier(desktopData.cellSizeMultiplier);
+
       res.send(
         JSON.stringify({
           code: 200,
@@ -19,9 +29,8 @@ defineEndpoint({
         })
       );
     } catch (err) {
-      console.log(err);
-
-      res.send(JSON.stringify({ code: 500, message: err.code }));
+      res.status(500);
+      res.send(JSON.stringify({ code: res.statusCode, message: err }));
     }
   },
 });

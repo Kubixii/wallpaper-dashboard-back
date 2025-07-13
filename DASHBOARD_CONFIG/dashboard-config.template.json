@@ -1,4 +1,7 @@
 {
   "desktopInstancesAmount": 0,
+  "cellBaseWidth": 25,
+  "cellBaseHeight": 10,
+  "cellSizeMultiplier": 1,
   "desktopIcons": []
 }
