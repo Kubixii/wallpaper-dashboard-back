@@ -42,3 +42,4 @@ testem.log
 Thumbs.db
 
 /DASHBOARD_CONFIG/dashboard-config.json
+/assets/
