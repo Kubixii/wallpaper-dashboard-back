@@ -1,9 +1,6 @@
-import express, { Express, Request, Response } from "express";
+import express, { Express } from "express";
 
 import { ENDPOINTS } from "./endpoints";
-import { Endpoint } from "../interfaces/endpoints.schema";
-import { Socket } from "socket.io";
-import bodyParser from "body-parser";
 import dotenv from "dotenv";
 import http from "http";
 import multer from "multer";

@@ -4,7 +4,6 @@ import {
 } from "../../config/runtime-vars";
 
 import { defineEndpoint } from "../../config/endpoints";
-import fs from "fs";
 import { readJSONFile } from "../../utils/read-file";
 
 defineEndpoint({

@@ -1,5 +1,4 @@
 import { Endpoint } from "../interfaces/endpoints.schema";
-import { app } from "./server";
 
 export const ENDPOINTS: Endpoint[] = [];
 
