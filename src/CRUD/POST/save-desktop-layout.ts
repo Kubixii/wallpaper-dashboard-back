@@ -8,6 +8,7 @@ import { defineEndpoint } from "../../config/endpoints";
 import fs from "fs";
 
 defineEndpoint({
+  type: "default",
   path: "/save-desktop-layout",
   method: "post",
   callback: async (req, res) => {

@@ -6,6 +6,7 @@ const WALLPAPERS_DIR = "./assets/wallpapers";
 const PUBLIC_ASSETS_PATH = "/static/wallpapers/";
 
 defineEndpoint({
+  type: "default",
   path: "/wallpaper",
   method: "get",
   callback: (req, res) => {

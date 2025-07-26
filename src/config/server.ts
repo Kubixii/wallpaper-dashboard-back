@@ -3,18 +3,6 @@ import express, { Express } from "express";
 import { ENDPOINTS } from "./endpoints";
 import dotenv from "dotenv";
 import http from "http";
-import multer from "multer";
-
-const storage = multer.diskStorage({
-  destination: function (req, file, cb) {
-    cb(null, "assets/icons/");
-  },
-  filename: function (req, file, cb) {
-    cb(null, Date.now() + "-" + file.originalname);
-  },
-});
-
-const upload = multer({ storage: storage });
 
 dotenv.config();
 const port = process.env.PORT || 3000;
@@ -28,19 +16,17 @@ app.use("/static", express.static("assets"));
 
 const server = http.createServer(app);
 
-app.post("");
-
 ENDPOINTS?.forEach((endpoint) => {
-  if (endpoint.isFileUpload)
+  if (endpoint.type === "file") {
     app[endpoint.method](
       endpoint.path,
-      upload.fields([
-        { name: "image", maxCount: 1 },
-        { name: "data", maxCount: 1 },
-      ]),
+      endpoint.fileUploadMiddleware,
       endpoint.callback
     );
-  else app[endpoint.method](endpoint.path, endpoint.callback);
+  }
+  if (endpoint.type === "default") {
+    app[endpoint.method](endpoint.path, endpoint.callback);
+  }
 });
 
 server.listen(port, () => {

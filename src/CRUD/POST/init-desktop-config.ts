@@ -22,6 +22,7 @@ export const CELL_BASE_WIDTH = 12;
 export const CELL_BASE_HEIGHT = 10;
 
 defineEndpoint({
+  type: "default",
   path: "/init-desktop-config",
   method: "post",
   callback: async (req, res) => {

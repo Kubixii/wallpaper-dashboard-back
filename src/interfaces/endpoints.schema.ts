@@ -1,8 +1,19 @@
-import { Request, Response } from "express";
+import { Request, RequestHandler, Response } from "express";
 
-export interface Endpoint{
-    method:"get"|"post";
-    path: string,
-    callback (req: Request, res: Response)=>void
-    isFileUpload?:boolean
+export type Endpoint = EndpointDefault | EndpointFile;
+
+interface EndpointCommon {
+  type: string;
+  method: "get" | "post";
+  path: string;
+  callback: (req: Request, res: Response) => void;
+}
+
+interface EndpointDefault extends EndpointCommon {
+  type: "default";
+}
+
+interface EndpointFile extends EndpointCommon {
+  type: "file";
+  fileUploadMiddleware: RequestHandler;
 }

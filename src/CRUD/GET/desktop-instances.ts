@@ -7,6 +7,7 @@ import { defineEndpoint } from "../../config/endpoints";
 import { readJSONFile } from "../../utils/read-file";
 
 defineEndpoint({
+  type: "default",
   path: "/desktop-instances",
   method: "get",
   callback: async (req, res) => {
